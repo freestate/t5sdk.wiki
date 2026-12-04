@@ -30,3 +30,25 @@ A hardware-verified SDK for building ESP-IDF applications on the M5Stack Tab5:
 cd examples/hello_lvgl
 idf.py set-target esp32p4
 idf.py build flash monitor
+```
+
+## First application
+
+```c
+#include "tab5.h"
+#include "tab5_lvgl.h"
+
+void app_main(void)
+{
+    ESP_ERROR_CHECK(tab5_init(NULL));
+    ESP_ERROR_CHECK(tab5_lvgl_start(NULL));
+
+    tab5_lvgl_lock(-1);
+    lv_obj_t *label = lv_label_create(lv_screen_active());
+    lv_label_set_text(label, "Hello Tab5");
+    lv_obj_center(label);
+    tab5_lvgl_unlock();
+}
+```
+
+`tab5_init()` must be the first board-initialization call in `app_main`.
